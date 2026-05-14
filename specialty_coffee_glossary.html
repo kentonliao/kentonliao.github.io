@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>精品咖啡完全圖解 ☕</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #faf8f4;
+    --bg2: #f2ede4;
+    --bg3: #ffffff;
+    --text: #1c1a17;
+    --text2: #5c5649;
+    --text3: #9a9186;
+    --border: rgba(60,50,30,0.12);
+    --border2: rgba(60,50,30,0.22);
+    --radius: 14px;
+    --radius-sm: 8px;
+    --purple: #534AB7;
+    --purple-light: #EEEDFE;
+    --purple-dark: #3C3489;
+    --teal: #0F6E56;
+    --teal-light: #E1F5EE;
+    --teal-dark: #085041;
+    --amber: #854F0B;
+    --amber-light: #FAEEDA;
+    --amber-dark: #633806;
+    --coral: #993C1D;
+    --coral-light: #FAECE7;
+    --coral-dark: #4A1B0C;
+    --blue: #185FA5;
+    --blue-light: #E6F1FB;
+    --blue-dark: #042C53;
+    --gray: #5F5E5A;
+    --gray-light: #F1EFE8;
+    --gray-dark: #2C2C2A;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1a1814;
+      --bg2: #242118;
+      --bg3: #2c2920;
+      --text: #f0ece4;
+      --text2: #b0a898;
+      --text3: #7a7268;
+      --border: rgba(240,230,200,0.1);
+      --border2: rgba(240,230,200,0.2);
+    }
+  }
+
+  body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 0;
+  }
+
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 4rem;
+  }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: var(--bg3);
+    border-radius: var(--radius);
+    border: 0.5px solid var(--border);
+    margin-bottom: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '☕';
+    font-size: 120px;
+    position: absolute;
+    right: -10px;
+    bottom: -20px;
+    opacity: 0.06;
+    line-height: 1;
+  }
+  .hero-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 16px;
+    border-radius: 20px;
+    background: var(--purple-light);
+    color: var(--purple-dark);
+    margin-bottom: 1rem;
+    letter-spacing: 0.04em;
+  }
+  .hero-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+  .hero-sub {
+    font-size: 15px;
+    color: var(--text2);
+    line-height: 1.8;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  /* SECTION LABELS */
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin: 2.5rem 0 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 0.5px;
+    background: var(--border);
+  }
+
+  /* WAVES */
+  .waves {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 1.5rem;
+  }
+  .wave-card {
+    border-radius: var(--radius);
+    padding: 18px 16px;
+  }
+  .w1 { background: #D3D1C7; }
+  .w2 { background: #9FE1CB; }
+  .w3 { background: var(--purple-light); }
+  .wave-num {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .w1 .wave-num { color: #2C2C2A; }
+  .w2 .wave-num { color: #085041; }
+  .w3 .wave-num { color: var(--purple-dark); }
+  .wave-title { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .w1 .wave-title { color: #444441; }
+  .w2 .wave-title { color: #0F6E56; }
+  .w3 .wave-title { color: var(--purple); }
+  .wave-desc { font-size: 12px; line-height: 1.6; }
+  .w1 .wave-desc { color: #5F5E5A; }
+  .w2 .wave-desc { color: #085041; }
+  .w3 .wave-desc { color: var(--purple); }
+
+  /* HIGHLIGHT */
+  .highlight-box {
+    background: var(--purple-light);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin: 1rem 0 0.5rem;
+    border-left: 3px solid var(--purple);
+  }
+  .hl-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--purple-dark);
+    margin-bottom: 8px;
+  }
+  .hl-text {
+    font-size: 14px;
+    color: var(--purple);
+    line-height: 1.8;
+  }
+  .hl-text strong { font-weight: 700; }
+
+  /* CARDS GRID */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 12px;
+    margin-bottom: 0.5rem;
+  }
+  .card {
+    background: var(--bg3);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 16px;
+    cursor: pointer;
+    transition: border-color 0.18s, transform 0.12s;
+  }
+  .card:hover { border-color: var(--border2); transform: translateY(-2px); }
+  .card.active { border: 1.5px solid var(--purple); }
+  .card-icon { font-size: 22px; margin-bottom: 10px; color: var(--purple); }
+  .card-term {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+  .card-en {
+    font-size: 11px;
+    color: var(--text3);
+    margin-bottom: 8px;
+    font-style: italic;
+  }
+  .card-tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+  .card-desc {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.7;
+    display: none;
+    margin-top: 10px;
+    border-top: 0.5px solid var(--border);
+    padding-top: 10px;
+  }
+  .card.active .card-desc { display: block; }
+  .tag-purple { background: var(--purple-light); color: var(--purple-dark); }
+  .tag-teal { background: var(--teal-light); color: var(--teal-dark); }
+  .tag-amber { background: var(--amber-light); color: var(--amber-dark); }
+  .tag-coral { background: var(--coral-light); color: var(--coral-dark); }
+  .tag-blue { background: var(--blue-light); color: var(--blue-dark); }
+  .tag-gray { background: var(--gray-light); color: var(--gray-dark); }
+
+  .hint {
+    font-size: 12px;
+    color: var(--text3);
+    margin-bottom: 0.75rem;
+  }
+
+  /* PROCESS ROW */
+  .process-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    margin: 0.75rem 0 1.5rem;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  .proc-step {
+    flex: 1;
+    min-width: 100px;
+    background: var(--bg2);
+    padding: 14px 10px;
+    text-align: center;
+    position: relative;
+  }
+  .proc-step:first-child { border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
+  .proc-step:last-child { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+  .proc-step:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    right: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text3);
+    font-size: 14px;
+    z-index: 1;
+  }
+  .proc-title { font-size: 14px; font-weight: 700; }
+  .proc-sub { font-size: 11px; color: var(--text3); margin-top: 4px; line-height: 1.5; }
+
+  /* TASTE GRID */
+  .taste-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 1.5rem;
+  }
+  .taste-card {
+    padding: 16px;
+    border-radius: var(--radius);
+    text-align: center;
+  }
+  .taste-name { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .taste-desc { font-size: 12px; line-height: 1.6; }
+  .tc-acid { background: var(--teal-light); }
+  .tc-acid .taste-name { color: #085041; }
+  .tc-acid .taste-desc { color: var(--teal); }
+  .tc-body { background: var(--amber-light); }
+  .tc-body .taste-name { color: var(--amber-dark); }
+  .tc-body .taste-desc { color: var(--amber); }
+  .tc-aftertaste { background: var(--purple-light); }
+  .tc-aftertaste .taste-name { color: var(--purple-dark); }
+  .tc-aftertaste .taste-desc { color: var(--purple); }
+  .tc-aroma { background: var(--coral-light); }
+  .tc-aroma .taste-name { color: var(--coral-dark); }
+  .tc-aroma .taste-desc { color: var(--coral); }
+  .tc-flavor { background: var(--blue-light); }
+  .tc-flavor .taste-name { color: var(--blue-dark); }
+  .tc-flavor .taste-desc { color: var(--blue); }
+  .tc-balance { background: var(--gray-light); }
+  .tc-balance .taste-name { color: var(--gray-dark); }
+  .tc-balance .taste-desc { color: var(--gray); }
+
+  /* SCORE BAR */
+  .score-bar-wrap { margin: 0.75rem 0 1.5rem; }
+  .score-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .score-label { font-size: 13px; color: var(--text2); width: 90px; flex-shrink: 0; }
+  .score-bar {
+    height: 10px;
+    border-radius: 20px;
+    flex: 1;
+    background: var(--bg2);
+    overflow: hidden;
+  }
+  .score-fill { height: 100%; border-radius: 20px; }
+  .score-val { font-size: 12px; color: var(--text3); width: 40px; text-align: right; flex-shrink: 0; }
+
+  /* DIVIDER */
+  hr {
+    border: none;
+    border-top: 0.5px solid var(--border);
+    margin: 2rem 0;
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    margin-top: 3rem;
+    padding: 1.5rem;
+    background: var(--bg3);
+    border-radius: var(--radius);
+    border: 0.5px solid var(--border);
+  }
+  .footer p { font-size: 13px; color: var(--text3); line-height: 1.8; }
+  .footer strong { color: var(--text2); }
+
+  @media (max-width: 600px) {
+    .waves { grid-template-columns: 1fr; }
+    .taste-grid { grid-template-columns: repeat(2, 1fr); }
+    .cards-grid { grid-template-columns: 1fr 1fr; }
+    .hero-title { font-size: 26px; }
+    .process-row { flex-wrap: wrap; }
+    .proc-step { min-width: 80px; }
+    .proc-step:last-child { border-radius: var(--radius-sm); }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hero">
+    <div class="hero-badge">100+ 術語精華濃縮版</div>
+    <div class="hero-title">精品咖啡完全圖解</div>
+    <div class="hero-sub">從咖啡豆到你的杯子，一張圖看懂咖啡圈的黑話<br>點擊各卡片展開詳細說明</div>
+  </div>
+
+  <div class="section-label">咖啡的三波浪潮</div>
+  <div class="waves">
+    <div class="wave-card w1">
+      <div class="wave-num">1st</div>
+      <div class="wave-title">商業化浪潮</div>
+      <div class="wave-desc">19世紀起，Folgers、Maxwell House 主導，品質次要，量產優先</div>
+    </div>
+    <div class="wave-card w2">
+      <div class="wave-num">2nd</div>
+      <div class="wave-title">連鎖咖啡浪潮</div>
+      <div class="wave-desc">Starbucks 等品牌興起，引入花式咖啡飲品，開始重視品質</div>
+    </div>
+    <div class="wave-card w3">
+      <div class="wave-num">3rd</div>
+      <div class="wave-title">精品咖啡浪潮</div>
+      <div class="wave-desc">小型烘焙坊崛起，聚焦產地、風味、公平貿易與永續</div>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <div class="hl-title">什麼是「精品咖啡」Specialty Coffee？</div>
+    <div class="hl-text">由 SCA（精品咖啡協會）認定，100分制評分達 <strong>80分以上</strong>，無一級缺陷豆、無未熟豆（Quakers），且具有獨特風味。全球咖啡產量中，精品咖啡不到 10%，卻佔美國市場消費量超過 50%。</div>
+  </div>
+
+  <hr>
+
+  <div class="section-label">品種 — 你喝的是哪種豆？</div>
+  <p class="hint">點擊任意卡片展開詳細說明</p>
+  <div class="cards-grid">
+    <div class="card" onclick="toggle(this)">
+      <div class="card-icon">🌿</div>
+      <div class="card-term">阿拉比卡</div>
+      <div class="card-en">Arabica</div>
+      <span class="card-tag tag-teal">高品質</span>
+      <div class="card-desc">佔全球咖啡產量約 60–70%，風味複雜、甜感高、酸質明亮。需種植在高海拔地區，對病蟲害較敏感，所有精品咖啡幾乎都來自此品種。</div>
+    </div>
+    <div class="card" onclick="toggle(this)">
+      <div class="card-icon">🪴</div>
+      <div class="card-term">羅布斯塔</div>
+      <div class="card-en">Robusta</div>
+      <span class="card-tag tag-amber">高咖啡因</span>
+      <div class="card-desc">佔全球產量約 30%，咖啡因含量是阿拉比卡的兩倍，風味較強烈、帶土腥感，耐病蟲害，常用於義式濃縮拼配豆或即溶咖啡。</div>
+    </div>
+    <div class="card" onclick="toggle(this)">
+      <div class="card-icon">🏆</div>
+      <div class="card-term">藝伎</div>
+      <div class="card-en">Gesha / Geisha</div>
+      <span class="card-tag tag-purple">稀有</span>
+      <div class="card-desc">原產衣索比亞，以茶感、花香、柑橘風味著稱，在精品咖啡拍賣中屢創天價。巴拿馬的翡翠莊園讓藝伎揚名國際。</div>
+    </div>
+    <div class="card" onclick="toggle(this)">
+      <div class="card-icon">📍</div>
+      <div class="card-term">單一產區</div>
+      <div class="card-en">Single Origin</div>
+      <span class="card-tag tag-blue">溯源</span>
+      <div class="card-desc">指來自單一國家、地區或農場的咖啡豆，風味特徵與產地「風土」（Terroir）直接相關，可完整追溯來源。</div>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="section-label">處理法 — 影響風味的關鍵工序</div>
+  <div class="cards-grid">
+    <div class="card" onclick="toggle(this)">
+      <div class="card-icon">💧</div>
+      <div class="card-term">水洗處理</div>
+      <div class="card-en">Washed / Wet</div>
+      <span class="card-tag tag-blue">乾淨 · 明亮</span>
+      <div class="card-desc">去除果肉後發酵水洗，最能表現咖啡豆本身風味與產地特色。非洲及中南美洲（除巴西）最常使用此法。風味乾淨、酸質突出。</div>
+    </div>
+    <div class="card" onclick="toggle(this)">
+      <div class="card-icon">☀️</div>
+      <div class="card-term">日曬處理</div>
+      <div class="card-en">Natural / Dry</div>
+      <span class="card-tag tag-amber">果香 · 醇厚</span>
+      <div class="card-desc">整顆咖啡果實直接曬乾，發酵時間較長，風味帶有濃郁果香與酒感，甜度高、Body 飽滿。衣索比亞、巴西最常見。</div>
+    </div>
+    <div class="card" onclick="toggle(this)">
+      <div class="card-icon">🍯</div>
+      <div class="card-term">蜜處理</div>
+      <div class="card-en">Honey Process</div>
+      <span class="card-tag tag-teal">甜感 · 平衡</span>
+      <div class="card-desc">介於水洗與日曬之間，去除果皮後保留部分果膠（黏液）乾燥。依留存果膠量分為黃蜜、紅蜜、黑蜜，甜感與複雜度介於兩者之間。</div>
+    </div>
+    <div class="card" onclick="toggle(this)">
+      <div class="card-icon">🧪</div>
+      <div class="card-term">厭氧發酵</div>
+      <div class="card-en">Anaerobic</div>
+      <span class="card-tag tag-purple">實驗性</span>
+      <div class="card-desc">將咖啡果實置於密封容器中低氧環境發酵，能培育特定微生物菌群，創造出獨特的發酵感、酒香或熱帶水果風味，近年極受精品咖啡市場追捧。</div>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="section-label">烘焙 — 熱度決定風味走向</div>
+  <div class="process-row">
+    <div class="proc-step">
+      <div class="proc-title" style="color:var(--blue)">淺焙</div>
+      <div class="proc-sub">Light Roast<br>保留原產地風味</div>
+    </div>
+    <div class="proc-step">
+      <div class="proc-title" style="color:var(--amber)">中焙</div>
+      <div class="proc-sub">Medium Roast<br>酸甜平衡</div>
+    </div>
+    <div class="proc-step">
+      <div class="proc-title" style="color:var(--coral)">深焙</div>
+      <div class="proc-sub">Dark Roast<br>苦感、焦糖感</div>
+    </div>
+    <div class="proc-step">
+      <div class="proc-title" style="color:var(--gray)">一爆</div>
+      <div class="proc-sub">First Crack<br>約200°C，豆子膨脹</div>
+    </div>
+    <div class="proc-step">
+      <div class="proc-title" style="color:var(--gray-dark)">二爆</div>
+      <div class="proc-sub">Second Crack<br>約220°C，油脂浮現</div>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="section-label">義式濃縮 Espresso 關鍵術語</div>
+  <div class="cards-grid">
+    <div class="card" onclick="toggle(this)">
+      <div class="card-icon">☕</div>
+      <div class="card-term">義式濃縮</div>
+      <div class="card-en">Espresso</div>
+      <span class="card-tag tag-coral">基底</span>
+      <div class="card-desc">以約 9 bar 壓力將熱水強制通過填壓好的咖啡粉，萃取出約 30ml 的濃縮咖啡液。是拿鐵、卡布奇諾等所有牛奶咖啡的基底。</div>
+    </div>
+    <div class="card" onclick="toggle(this)">
+      <div class="card-icon">✨</div>
+      <div class="card-term">克麗瑪</div>
+      <div class="card-en">Crema</div>
+      <span class="card-tag tag-amber">金黃泡沫</span>
+      <div class="card-desc">義式濃縮表面的金棕色泡沫，由咖啡油脂與CO2在高壓下乳化形成。克麗瑪的顏色與持久度是判斷萃取品質的指標之一。</div>
+    </div>
+    <div class="card" onclick="toggle(this)">
+      <div class="card-icon">📊</div>
+      <div class="card-term">壓力曲線</div>
+      <div class="card-en">Pressure Profiling</div>
+      <span class="card-tag tag-purple">進階技術</span>
+      <div class="card-desc">透過機器控制萃取過程中的壓力變化（不只固定9 bar），影響萃取率與風味走向。高端義式機才有此功能。</div>
+    </div>
+    <div class="card" onclick="toggle(this)">
+      <div class="card-icon">⚡</div>
+      <div class="card-term">濃縮短萃</div>
+      <div class="card-en">Ristretto</div>
+      <span class="card-tag tag-coral">超濃縮</span>
+      <div class="card-desc">比標準義式濃縮水量更少（約15–20ml），萃取出風味最集中的部分，甜感更強、苦感降低，是某些飲品配方的首選基底。</div>
+    </div>
+    <div class="card" onclick="toggle(this)">
+      <div class="card-icon">🌅</div>
+      <div class="card-term">金黃化</div>
+      <div class="card-en">Blonding</div>
+      <span class="card-tag tag-amber">萃取訊號</span>
+      <div class="card-desc">義式濃縮萃取過程中，液體顏色從深棕色逐漸變淺（金黃化）的現象。這是停止萃取的視覺信號，繼續萃取會帶來苦澀尾韻。</div>
+    </div>
+    <div class="card" onclick="toggle(this)">
+      <div class="card-icon">⚖️</div>
+      <div class="card-term">萃取比例</div>
+      <div class="card-en">Brew Ratio</div>
+      <span class="card-tag tag-blue">精準科學</span>
+      <div class="card-desc">咖啡粉與成品液體的重量比例。手沖建議約1:15–1:17，義式濃縮約1:2。萃取重（Brewed Weight）指杯中液體重量，非注水量。</div>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="section-label">品飲評分 — 杯測的六大維度</div>
+  <div class="taste-grid">
+    <div class="taste-card tc-aroma">
+      <div class="taste-name">香氣</div>
+      <div class="taste-desc">Aroma<br>研磨後與沖泡後的氣味，熱氣散發的揮發性香氣</div>
+    </div>
+    <div class="taste-card tc-acid">
+      <div class="taste-name">酸質</div>
+      <div class="taste-desc">Acidity<br>口腔感受到的明亮感，非酸臭，是精品咖啡的加分項</div>
+    </div>
+    <div class="taste-card tc-body">
+      <div class="taste-name">醇厚度</div>
+      <div class="taste-desc">Body<br>咖啡在舌面上的重量感與質地，日曬豆通常Body較強</div>
+    </div>
+    <div class="taste-card tc-flavor">
+      <div class="taste-name">風味</div>
+      <div class="taste-desc">Flavor<br>整體口感，包含水果、堅果、巧克力等味覺描述</div>
+    </div>
+    <div class="taste-card tc-aftertaste">
+      <div class="taste-name">餘韻</div>
+      <div class="taste-desc">Aftertaste<br>吞嚥後持續殘留的風味感受，好豆餘韻綿長且愉悅</div>
+    </div>
+    <div class="taste-card tc-balance">
+      <div class="taste-name">平衡感</div>
+      <div class="taste-desc">Balance<br>各風味維度的整體和諧程度，無單一特質過度突出</div>
+    </div>
+  </div>
+
+  <div class="section-label">SCA 評分標準（滿分100）</div>
+  <div class="score-bar-wrap">
+    <div class="score-row">
+      <span class="score-label">精品咖啡</span>
+      <div class="score-bar"><div class="score-fill" style="width:82%;background:#534AB7"></div></div>
+      <span class="score-val">≥ 80分</span>
+    </div>
+    <div class="score-row">
+      <span class="score-label">卓越杯 COE</span>
+      <div class="score-bar"><div class="score-fill" style="width:89%;background:#1D9E75"></div></div>
+      <span class="score-val">≥ 87分</span>
+    </div>
+    <div class="score-row">
+      <span class="score-label">世界頂級</span>
+      <div class="score-bar"><div class="score-fill" style="width:92%;background:#D85A30"></div></div>
+      <span class="score-val">≥ 90分</span>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="section-label">你一定聽過但說不清楚的術語</div>
+  <div class="cards-grid">
+    <div class="card" onclick="toggle(this)">
+      <div class="card-icon">🌍</div>
+      <div class="card-term">風土</div>
+      <div class="card-en">Terroir</div>
+      <span class="card-tag tag-teal">產地個性</span>
+      <div class="card-desc">借用自葡萄酒術語，指土壤、氣候、海拔、微氣候等環境因素對咖啡風味的綜合影響。衣索比亞耶加雪菲的花香、肯亞的黑醋栗，都是風土的體現。</div>
+    </div>
+    <div class="card" onclick="toggle(this)">
+      <div class="card-icon">🍵</div>
+      <div class="card-term">杯測</div>
+      <div class="card-en">Cupping</div>
+      <span class="card-tag tag-blue">品質評鑑</span>
+      <div class="card-desc">專業咖啡人用來評鑑咖啡品質的標準化品飲方法。將粗研磨粉置於淺碗中，注入熱水後先聞香，再用湯匙大力啜吸讓咖啡在口腔擴散，依SCA標準評分。</div>
+    </div>
+    <div class="card" onclick="toggle(this)">
+      <div class="card-icon">🤝</div>
+      <div class="card-term">直接貿易</div>
+      <div class="card-en">Direct Trade</div>
+      <span class="card-tag tag-coral">公平溢價</span>
+      <div class="card-desc">烘豆商直接向農場主採購，跳過中間商，農夫可獲得更高收益並再投入改善設備與品質；烘豆商則能確保長期穩定的高品質來源。</div>
+    </div>
+    <div class="card" onclick="toggle(this)">
+      <div class="card-icon">🎖️</div>
+      <div class="card-term">Q Grader</div>
+      <div class="card-en">Q Grader</div>
+      <span class="card-tag tag-purple">專業認證</span>
+      <div class="card-desc">由咖啡品質協會（CQI）認證的專業咖啡評鑑師，需通過22項嚴格測試。Q Grader 的杯測分數是咖啡是否達到「精品」等級的官方依據。</div>
+    </div>
+    <div class="card" onclick="toggle(this)">
+      <div class="card-icon">🥇</div>
+      <div class="card-term">卓越杯</div>
+      <div class="card-en">Cup of Excellence</div>
+      <span class="card-tag tag-amber">頂級競賽</span>
+      <div class="card-desc">各咖啡產國每年舉辦的最高規格競賽，前30名進入國際拍賣。得獎農場的知名度大幅提升，拍賣收益可協助農夫持續投資、改善生計。</div>
+    </div>
+    <div class="card" onclick="toggle(this)">
+      <div class="card-icon">🌱</div>
+      <div class="card-term">預浸泡</div>
+      <div class="card-en">Bloom / Pre-infusion</div>
+      <span class="card-tag tag-teal">萃取準備</span>
+      <div class="card-desc">熱水初次接觸咖啡粉時，咖啡粉會膨脹並釋放CO2，此過程稱為「Bloom」。讓CO2逸散後再正式萃取，可讓水與咖啡粉更均勻接觸，提升萃取品質。</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p><strong>精品咖啡完全圖解</strong> · 資料來源：Coffee Bros. Specialty Coffee Glossary<br>
+    內容涵蓋品種、處理法、烘焙、義式萃取、品飲評分等核心術語</p>
+  </div>
+
+</div>
+
+<script>
+function toggle(card) {
+  var wasActive = card.classList.contains('active');
+  document.querySelectorAll('.card').forEach(function(c) { c.classList.remove('active'); });
+  if (!wasActive) card.classList.add('active');
+}
+</script>
+</body>
+</html>
