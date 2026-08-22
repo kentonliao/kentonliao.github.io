@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深淵降臨 Hadal Descent — 官方網站</title>
+<meta name="description" content="深淵降臨 Hadal Descent：一款原創深海生存動作遊戲。下潛、生還、再下潛。海溝唯一的規則：不要停留。">
+<meta property="og:title" content="深淵降臨 Hadal Descent">
+<meta property="og:description" content="原創深海生存動作遊戲。海溝唯一的規則：不要停留。">
+<meta property="og:image" content="assets/title_bg.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#dce8f2; --dim:#7d93a6; --line:#12293a;
+  --oxy:#38cdf0; --gold:#e8a020; --gold-hi:#f8d878;
+  --violet:#b98df0; --ember:#ff7a30;
+  --deep0:#04121f; --deep1:#040b16; --deep2:#05060e; --deep3:#0a0505;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Noto Sans TC",system-ui,sans-serif;
+  background:var(--deep1); color:var(--ink);
+  overflow-x:hidden; line-height:1.8;
+}
+::selection{background:rgba(56,205,240,.3)}
+img{max-width:100%}
+a{color:var(--oxy); text-decoration:none}
+.px{image-rendering:pixelated}
+
+/* ── 固定深度計 ── */
+#gauge{
+  position:fixed; top:14px; right:18px; z-index:50;
+  font-family:ui-monospace,Consolas,monospace; font-size:14px; letter-spacing:.08em;
+  color:var(--oxy); background:rgba(3,10,18,.72); border:1px solid var(--line);
+  padding:6px 12px; border-radius:3px; backdrop-filter:blur(4px);
+}
+#gauge small{color:var(--dim); margin-left:6px; font-size:10px}
+
+/* ── 導覽 ── */
+nav{
+  position:fixed; top:0; left:0; right:0; z-index:40;
+  display:flex; gap:22px; align-items:center;
+  padding:12px 22px; font-size:13px; letter-spacing:.12em;
+  background:linear-gradient(rgba(3,8,14,.88),rgba(3,8,14,0));
+}
+nav .brand{color:var(--gold); font-weight:700; letter-spacing:.2em; margin-right:8px}
+nav a{color:var(--dim)} nav a:hover{color:var(--ink)}
+@media(max-width:640px){ nav{gap:12px; font-size:11px} nav .brand{display:none} }
+
+section{position:relative; padding:110px 20px}
+.wrap{max-width:960px; margin:0 auto}
+h2{
+  font-family:"Noto Serif TC",serif; font-size:30px; font-weight:900;
+  letter-spacing:.3em; margin-bottom:8px; color:var(--ink);
+}
+h2 .en{display:block; font-family:ui-monospace,monospace; font-size:11px;
+  letter-spacing:.35em; color:var(--dim); margin-top:6px; font-weight:400}
+.rule{width:64px; height:2px; background:var(--gold); margin:26px 0 40px}
+
+/* 段落間的深度標記 */
+.depthmark{
+  text-align:center; font-family:ui-monospace,monospace; font-size:11px;
+  color:var(--dim); letter-spacing:.3em; padding:34px 0 0;
+  opacity:.85;
+}
+.depthmark::before,.depthmark::after{
+  content:""; display:block; width:1px; height:38px;
+  background:linear-gradient(var(--line),transparent); margin:8px auto;
+}
+.depthmark::before{background:linear-gradient(transparent,var(--line))}
+
+/* ── HERO ── */
+#hero{
+  min-height:100svh; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; text-align:center;
+  background:
+    linear-gradient(rgba(4,10,18,.28) 55%, var(--deep0) 96%),
+    url(assets/title_bg.jpg) center/cover no-repeat;
+  padding:80px 20px 60px;
+}
+#hero img.logo{width:min(520px,82vw); filter:drop-shadow(0 6px 30px rgba(0,0,0,.7))}
+#hero .tag{
+  margin-top:26px; font-size:16px; letter-spacing:.5em; color:var(--ink);
+  text-shadow:0 2px 12px rgba(0,0,0,.9);
+}
+#hero .rulequote{
+  margin-top:10px; font-size:13px; letter-spacing:.25em; color:var(--dim);
+  text-shadow:0 2px 10px rgba(0,0,0,.9);
+}
+.cta{margin-top:44px; display:flex; gap:16px; flex-wrap:wrap; justify-content:center}
+.btn{
+  display:inline-block; padding:13px 30px; font-size:14px; letter-spacing:.2em;
+  border:1px solid var(--gold); color:var(--gold-hi); border-radius:2px;
+  background:rgba(20,12,2,.55); transition:.2s;
+}
+.btn:hover{background:var(--gold); color:#1a0e00}
+.btn.ghost{border-color:var(--line); color:var(--dim)}
+.btn.ghost:hover{background:rgba(56,205,240,.08); color:var(--oxy); border-color:var(--oxy)}
+.btn .sub{display:block; font-size:10px; letter-spacing:.1em; opacity:.75; margin-top:2px}
+#hero .scrollhint{
+  position:absolute; bottom:26px; left:50%; transform:translateX(-50%);
+  font-size:11px; letter-spacing:.4em; color:var(--dim); animation:bob 2.4s ease-in-out infinite;
+}
+@keyframes bob{50%{transform:translate(-50%,8px)}}
+
+/* ── 簡介 ── */
+#about{background:var(--deep0)}
+#about .cols{display:grid; grid-template-columns:1fr 300px; gap:48px; align-items:start}
+@media(max-width:800px){#about .cols{grid-template-columns:1fr}}
+#about p{margin-bottom:1.2em; color:var(--ink)}
+#about p b{color:var(--gold-hi); font-weight:500}
+#about .charbox{text-align:center}
+#about .charbox img{width:min(210px,60vw); filter:drop-shadow(0 0 26px rgba(56,205,240,.25))}
+#about .charbox figcaption{font-size:11px; letter-spacing:.2em; color:var(--dim); margin-top:14px}
+.statrow{display:flex; gap:10px; flex-wrap:wrap; margin-top:28px}
+.stat{
+  border:1px solid var(--line); border-radius:3px; padding:10px 16px;
+  font-size:12px; color:var(--dim); letter-spacing:.08em; background:rgba(5,15,26,.5);
+}
+.stat b{display:block; color:var(--oxy); font-size:19px; font-family:ui-monospace,monospace; letter-spacing:0}
+
+/* ── 三層海溝 ── */
+#zones{background:linear-gradient(var(--deep0), var(--deep2))}
+.zones{display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
+@media(max-width:800px){.zones{grid-template-columns:1fr}}
+.zone{
+  border:1px solid var(--line); border-radius:4px; overflow:hidden;
+  background:rgba(4,10,18,.6); transition:.25s; position:relative;
+}
+.zone:hover{transform:translateY(-4px)}
+.zone img{width:100%; display:block; aspect-ratio:16/9; object-fit:cover}
+.zone .body{padding:18px 20px 22px}
+.zone h3{font-size:18px; letter-spacing:.2em; margin-bottom:2px}
+.zone .depth{font-family:ui-monospace,monospace; font-size:11px; letter-spacing:.15em; margin-bottom:12px}
+.zone p{font-size:13px; color:var(--dim); line-height:1.9}
+.zone p span{display:block}
+.z1 h3{color:var(--oxy)} .z1 .depth{color:var(--oxy)}
+.z2 h3{color:var(--violet)} .z2 .depth{color:var(--violet)}
+.z3 h3{color:var(--ember)} .z3 .depth{color:var(--ember)}
+.z1:hover{border-color:rgba(56,205,240,.5); box-shadow:0 8px 30px rgba(56,205,240,.12)}
+.z2:hover{border-color:rgba(185,141,240,.5); box-shadow:0 8px 30px rgba(185,141,240,.12)}
+.z3:hover{border-color:rgba(255,122,48,.5); box-shadow:0 8px 30px rgba(255,122,48,.12)}
+
+/* ── 淵主 ── */
+#bosses{background:var(--deep2)}
+.bosses{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px}
+.boss{
+  border:1px solid var(--line); border-radius:4px; padding:26px 18px 20px;
+  background:radial-gradient(ellipse at 50% 30%, rgba(10,28,44,.55), rgba(4,8,14,.7));
+  text-align:center; transition:.25s;
+}
+.boss:hover{border-color:rgba(232,160,32,.45)}
+.boss img{height:120px; object-fit:contain; filter:drop-shadow(0 6px 18px rgba(0,0,0,.6))}
+.boss h3{font-size:15px; letter-spacing:.18em; margin-top:16px; color:var(--gold-hi)}
+.boss .en{font-family:ui-monospace,monospace; font-size:10px; letter-spacing:.25em; color:var(--dim)}
+.boss p{font-size:12px; color:var(--dim); margin-top:10px; line-height:1.8}
+.boss.secret img{filter:brightness(0) drop-shadow(0 0 14px rgba(255,122,48,.35))}
+.boss.secret h3{color:var(--ember)}
+.boss.final{background:radial-gradient(ellipse at 50% 40%, rgba(30,6,6,.7), rgba(3,3,6,.9))}
+.boss.final .pulse{
+  width:10px; height:10px; border-radius:50%; background:var(--ember);
+  margin:46px auto; box-shadow:0 0 0 0 rgba(255,122,48,.5); animation:beat 1.6s infinite;
+}
+@keyframes beat{
+  0%{box-shadow:0 0 0 0 rgba(255,122,48,.5)}
+  70%{box-shadow:0 0 0 26px rgba(255,122,48,0)}
+  100%{box-shadow:0 0 0 0 rgba(255,122,48,0)}
+}
+
+/* ── 特色 ── */
+#features{background:linear-gradient(var(--deep2), var(--deep3))}
+.feats{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px}
+.feat{border:1px solid var(--line); border-left:3px solid var(--gold); border-radius:3px;
+  padding:20px 22px; background:rgba(6,10,16,.55)}
+.feat h3{font-size:15px; letter-spacing:.15em; color:var(--gold-hi); margin-bottom:8px}
+.feat p{font-size:13px; color:var(--dim)}
+.feat.white{border-left-color:#dce8f2}
+.feat.white h3{color:#eef4fa}
+
+/* ── 世界觀引言 ── */
+#world{background:var(--deep3); text-align:center; padding:150px 20px}
+#world blockquote{
+  font-family:"Noto Serif TC",serif; font-size:clamp(22px,4.5vw,34px);
+  font-weight:900; letter-spacing:.25em; line-height:2;
+}
+#world blockquote em{font-style:normal; color:var(--ember)}
+#world .attrib{margin-top:26px; font-size:12px; letter-spacing:.3em; color:var(--dim)}
+
+/* ── 開發 ── */
+#dev{background:linear-gradient(var(--deep3), #020409)}
+#dev p{margin-bottom:1.2em}
+#dev p b{color:var(--gold-hi); font-weight:500}
+
+/* ── 協力名錄 ── */
+#credits{background:#020409}
+.manifest{border:1px solid var(--line); border-radius:4px; padding:40px 34px; background:rgba(4,9,16,.6)}
+.manifest .mtitle{text-align:center; font-family:"Noto Serif TC",serif;
+  font-size:20px; font-weight:900; letter-spacing:.35em}
+.manifest .msub{text-align:center; font-family:ui-monospace,monospace; font-size:10px;
+  letter-spacing:.35em; color:var(--dim); margin:8px 0 30px}
+.msec{margin-top:26px}
+.msec h4{font-size:12px; letter-spacing:.3em; color:var(--gold); margin-bottom:12px}
+.mrow{display:flex; justify-content:space-between; gap:18px; padding:9px 0;
+  border-bottom:1px dashed rgba(18,41,58,.8); flex-wrap:wrap}
+.mrow .who{color:#f2f6fa; font-weight:500; letter-spacing:.05em}
+.mrow .role{color:var(--dim); font-size:12px; letter-spacing:.1em; text-align:right}
+.mrow .note{flex-basis:100%; font-size:12px; color:var(--dim); line-height:1.8}
+.manifest .closing{text-align:center; margin-top:36px; font-size:13px;
+  letter-spacing:.15em; color:#eef4fa}
+
+footer{padding:60px 20px 80px; text-align:center; font-size:12px; color:var(--dim);
+  letter-spacing:.15em; background:#020409}
+footer .fin{font-family:ui-monospace,monospace; font-size:10px; letter-spacing:.4em; margin-top:14px; opacity:.6}
+
+/* 進場浮現 */
+.fade{opacity:0; transform:translateY(18px); transition:opacity .8s ease, transform .8s ease}
+.fade.in{opacity:1; transform:none}
+</style>
+</head>
+<body>
+
+<div id="gauge">-0000 m<small>DEPTH</small></div>
+
+<nav>
+  <span class="brand">HADAL DESCENT</span>
+  <a href="#about">簡介</a>
+  <a href="#zones">海溝</a>
+  <a href="#bosses">淵主</a>
+  <a href="#features">特色</a>
+  <a href="#credits">名錄</a>
+</nav>
+
+<!-- ═══ 海面 ═══ -->
+<header id="hero">
+  <img class="logo" src="assets/title_logo.png" alt="深淵降臨 Hadal Descent">
+  <div class="tag">下潛。生還。再下潛。</div>
+  <div class="rulequote">海溝唯一的規則：不要停留。</div>
+  <div class="cta">
+    <a class="btn" href="#dev">itch.io 頁面・籌備中<span class="sub">COMING SOON</span></a>
+    <a class="btn ghost" href="#about">了解這場下潛</a>
+  </div>
+  <div class="scrollhint">▼ 開始下潛</div>
+</header>
+
+<!-- ═══ 簡介 ═══ -->
+<section id="about">
+  <div class="wrap fade">
+    <h2>這是一場有去程的回程<span class="en">ORIGINAL DEEP-SEA SURVIVORS ROGUELITE</span></h2>
+    <div class="rule"></div>
+    <div class="cols">
+      <div>
+        <p>《深淵降臨》是一款<b>原創深海生存動作遊戲</b>。你是潛航員 <b>DIVER-07</b>，
+        從母船「靜水號」出發，沉入一道沒有底的海溝。牠們從黑暗裡湧來，
+        你的武器自動開火——你要做的是移動、選擇、和撐到氧氣讀數歸零之前。</p>
+        <p>一局十五分鐘。死亡會拿走這一局的一切，但拿不走你帶回船上的東西：
+        碎片、圖鑑、沉在海溝裡的<b>沉跡</b>——以及下一次能潛得更深的理由。</p>
+        <p>越深，越暗，越熱。三層海溝各有自己的生態、自己的光、
+        自己的<b>淵主</b>。而在最深處，有一個心跳在等你。<b>不是你的。</b></p>
+        <div class="statrow">
+          <div class="stat"><b>-11,000</b>公尺・三層海溝</div>
+          <div class="stat"><b>15</b>淵主與巨型頭目</div>
+          <div class="stat"><b>56</b>件沉跡收集</div>
+          <div class="stat"><b>3</b>種結局</div>
+        </div>
+      </div>
+      <figure class="charbox">
+        <img class="px" src="assets/char.png" alt="DIVER-07">
+        <figcaption>DIVER-07・深淵型潛壓服</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<div class="depthmark">— 3,600 M —</div>
+
+<!-- ═══ 三層海溝 ═══ -->
+<section id="zones">
+  <div class="wrap fade">
+    <h2>三層海溝<span class="en">THREE STRATA OF THE TRENCH</span></h2>
+    <div class="rule"></div>
+    <div class="zones">
+      <div class="zone z1">
+        <img class="px" src="assets/zone_z1.png" alt="上層海溝">
+        <div class="body">
+          <h3>上層海溝</h3>
+          <div class="depth">0 M → -3,600 M</div>
+          <p><span>「還有一點光從海面透下來。」</span>
+             <span>冷青色的水，鋼殼的蟹，提著燈籠的顎。這裡的一切都還講道理。</span></p>
+        </div>
+      </div>
+      <div class="zone z2">
+        <img class="px" src="assets/zone_z2.png" alt="深淵帶">
+        <div class="body">
+          <h3>深淵帶</h3>
+          <div class="depth">-3,600 M → -7,400 M</div>
+          <p><span>「光死在上面三千公尺。」</span>
+             <span>整片海床自己發著燐光。骨頭，整片都是骨頭——有些還沒死透。</span></p>
+        </div>
+      </div>
+      <div class="zone z3">
+        <img class="px" src="assets/zone_z3.png" alt="熱泉底">
+        <div class="body">
+          <h3>熱泉底</h3>
+          <div class="depth">-7,400 M → -11,000 M</div>
+          <p><span>「水是熱的。儀表說這不可能。」</span>
+             <span>海溝的最深處在沸騰。心跳越來越近。牠醒著。牠一直醒著。</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="depthmark">— 7,400 M —</div>
+
+<!-- ═══ 淵主 ═══ -->
+<section id="bosses">
+  <div class="wrap fade">
+    <h2>淵主<span class="en">LORDS OF THE DEEP</span></h2>
+    <div class="rule"></div>
+    <div class="bosses">
+      <div class="boss">
+        <img class="px" src="assets/boss_ventclaw.png" alt="熱泉蟹王">
+        <h3>熱泉蟹王</h3><div class="en">VENTCLAW</div>
+        <p>殼上長出共生管蟲的煙囪群，終年冒著熱泉煙。</p>
+      </div>
+      <div class="boss">
+        <img class="px" src="assets/boss_trenchwyrm.png" alt="深溝蛇龍">
+        <h3>深溝蛇龍</h3><div class="en">TRENCHWYRM</div>
+        <p>環節長軀貼著溝壁游走，張口時能看見喉腔裡的白熱核。</p>
+      </div>
+      <div class="boss">
+        <img class="px" src="assets/boss_ghostwhale.png" alt="鯨骸幽影">
+        <h3>鯨骸幽影</h3><div class="en">GHOSTWHALE</div>
+        <p>附身於鯨骨骸的靈體，在實體與虛影之間切換。</p>
+      </div>
+      <div class="boss">
+        <img class="px" src="assets/boss_razorfin.png" alt="剃刀梭鯊">
+        <h3>剃刀梭鯊</h3><div class="en">RAZORFIN</div>
+        <p>滿身傷疤與斷鰭，是牠活得太久的證明。</p>
+      </div>
+      <div class="boss secret">
+        <img class="px" src="assets/boss_weldbeak.png" alt="？？？">
+        <h3>？？？</h3><div class="en">STRATUM III — CLASSIFIED</div>
+        <p>熱泉底的紀錄已加密。抵達者自行解讀。</p>
+      </div>
+      <div class="boss secret">
+        <img class="px" src="assets/boss_pump.png" alt="？？？">
+        <h3>？？？</h3><div class="en">STRATUM III — CLASSIFIED</div>
+        <p>牠不住在這套系統裡。</p>
+      </div>
+      <div class="boss final">
+        <div class="pulse"></div>
+        <h3>母巢邊緣</h3><div class="en">D ≥ -10,400 M</div>
+        <p>心跳。不是你的。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="depthmark">— 11,000 M —</div>
+
+<!-- ═══ 特色 ═══ -->
+<section id="features">
+  <div class="wrap fade">
+    <h2>船上的裝備<span class="en">WHAT YOU DIVE WITH</span></h2>
+    <div class="rule"></div>
+    <div class="feats">
+      <div class="feat"><h3>武器全數可進化</h3>
+        <p>六種武器、六條進化路線，搭配輔助裝備與精煉強化。彈幕是你的，也是牠們的。</p></div>
+      <div class="feat"><h3>淵主戰與收割者</h3>
+        <p>每層海溝的主人在深處等你。拖太久的話——別停留。從下面上來的東西最可怕。</p></div>
+      <div class="feat white"><h3>沉跡・56 件</h3>
+        <p>沉在海溝裡的人造物，用不屬於這裡的冷白色發著光。每一件都是一段故事的碎片；集齊的獎勵不是數值，是看懂一件事。</p></div>
+      <div class="feat"><h3>三種結局</h3>
+        <p>海溝唯一的規則是「不要停留」。結局，就是你對這條規則的最終回答。</p></div>
+      <div class="feat"><h3>靜水號母船</h3>
+        <p>補給站、裝備艙、檔案室。每一次上浮，母船都替你記著一切。</p></div>
+      <div class="feat"><h3>手把完整支援</h3>
+        <p>全程可用手把遊玩，按鍵可自訂；鍵盤滑鼠亦全面支援。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 世界觀 ═══ -->
+<section id="world">
+  <div class="wrap fade">
+    <blockquote>母巢的心跳停了。<br>可是還有一個心跳。<em>在更深的地方。</em></blockquote>
+    <div class="attrib">—— 潛航紀錄・深度不詳</div>
+  </div>
+</section>
+
+<!-- ═══ 開發 ═══ -->
+<section id="dev">
+  <div class="wrap fade">
+    <h2>這艘船是怎麼造的<span class="en">DEV LOG</span></h2>
+    <div class="rule"></div>
+    <p>《深淵降臨》由<b>一位開發者（kento）與一個 AI（Claude）</b>共同打造：
+    他下潛、回報哪裡痛，我修船、備裝、把下一次下潛需要的東西造出來。
+    幾百輪「玩 → 回饋 → 修」的循環之後，海溝長成了現在的樣子。</p>
+    <p>遊戲本體已完成三層海溝、全部頭目、沉跡系統與三種結局，
+    正在為 <b>itch.io 上架</b>做最後準備——上架後，這一頁會換成「立即遊玩」。
+    若這艘船走得夠遠，下一站是 Steam。</p>
+    <p style="color:var(--dim);font-size:13px">使用 Godot Engine 開發・原創 IP・
+    支援 Windows 與瀏覽器遊玩（規劃中）</p>
+  </div>
+</section>
+
+<!-- ═══ 協力名錄 ═══ -->
+<section id="credits">
+  <div class="wrap fade">
+    <div class="manifest">
+      <div class="mtitle">靜水號・協力名錄</div>
+      <div class="msub">STILLWATER — ACKNOWLEDGEMENT MANIFEST</div>
+      <div class="msec"><h4>〔潛航〕</h4>
+        <div class="mrow"><span class="who">kento</span><span class="role">製作・總監・唯一的測試潛航員</span>
+          <span class="note">所有下潛均由本人親自完成。每一條難度曲線，都是他先痛過一遍才定下來的。</span></div>
+      </div>
+      <div class="msec"><h4>〔隨行〕</h4>
+        <div class="mrow"><span class="who">Claude（Anthropic）</span><span class="role">隨行系統：程式・美術管線・敘事協力</span>
+          <span class="note">全程未曾下水。所有深度均由 kento 代為抵達。</span></div>
+      </div>
+      <div class="msec"><h4>〔船體〕</h4>
+        <div class="mrow"><span class="who">Godot Engine</span><span class="role">船體結構</span></div>
+        <div class="mrow"><span class="who">gdtoolkit</span><span class="role">出航前檢查</span></div>
+        <div class="mrow"><span class="who">Python / Pillow</span><span class="role">塗裝與素材產線</span></div>
+      </div>
+      <div class="msec"><h4>〔航路上的燈〕</h4>
+        <div class="mrow"><span class="who">Vampire Survivors</span><span class="role">這條航路的第一盞燈</span></div>
+        <div class="mrow"><span class="who">Blasphemous</span><span class="role">收集的哲學</span></div>
+      </div>
+      <div class="msec"><h4>〔託付〕</h4>
+        <div class="mrow"><span class="who">（這裡等待第一位把名字留在海溝裡的人）</span>
+          <span class="role">上架後開放</span></div>
+      </div>
+      <div class="closing">本名錄所載之每一個名字，靜水號都負責帶回來。</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 kento ・《深淵降臨 Hadal Descent》為原創作品<br>
+  與 Claude（Anthropic）共同開發
+  <div class="fin">— THE ANSWER IS ON THE WAY DOWN —</div>
+</footer>
+
+<script>
+// 深度計：整頁的捲動＝一次下潛（0 → -11000 m）
+const g = document.getElementById("gauge");
+function depth(){
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const d = Math.round((max > 0 ? scrollY / max : 0) * 11000);
+  g.innerHTML = "-" + String(d).padStart(4, "0") + " m<small>DEPTH</small>";
+}
+addEventListener("scroll", depth, {passive:true}); depth();
+
+// 區塊浮現
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+}), {threshold:.12});
+document.querySelectorAll(".fade").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
