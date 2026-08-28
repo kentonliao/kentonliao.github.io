@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>深淵降臨 Hadal Descent — 官方網站</title>
-<meta name="description" content="深淵降臨 Hadal Descent：一款原創深海生存動作遊戲。下潛、生還、再下潛。海溝唯一的規則：不要停留。">
+<meta name="description" content="深淵降臨 Hadal Descent：一款原創深海生存動作遊戲。現已於 itch.io 免費公測，瀏覽器直接遊玩。海溝唯一的規則：不要停留。">
 <meta property="og:title" content="深淵降臨 Hadal Descent">
-<meta property="og:description" content="原創深海生存動作遊戲。海溝唯一的規則：不要停留。">
+<meta property="og:description" content="原創深海生存動作遊戲。現已於 itch.io 免費公測，瀏覽器直接遊玩。海溝唯一的規則：不要停留。">
 <meta property="og:image" content="assets/title_bg.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,6 +48,8 @@ nav{
 }
 nav .brand{color:var(--gold); font-weight:700; letter-spacing:.2em; margin-right:8px}
 nav a{color:var(--dim)} nav a:hover{color:var(--ink)}
+nav a.play{color:var(--gold-hi); border:1px solid var(--gold); padding:4px 12px; border-radius:2px}
+nav a.play:hover{background:var(--gold); color:#1a0e00}
 @media(max-width:640px){ nav{gap:12px; font-size:11px} nav .brand{display:none} }
 
 section{position:relative; padding:110px 20px}
@@ -170,6 +172,18 @@ h2 .en{display:block; font-family:ui-monospace,monospace; font-size:11px;
   100%{box-shadow:0 0 0 0 rgba(255,122,48,0)}
 }
 
+/* ── 實錄影像 ── */
+#media{background:var(--deep2)}
+.trailerbox{position:relative; width:100%; aspect-ratio:16/9; border:1px solid var(--line);
+  border-radius:4px; overflow:hidden; background:#000;
+  box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.trailerbox iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+.shots{display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:14px}
+@media(max-width:640px){.shots{grid-template-columns:1fr}}
+.shots img{width:100%; display:block; aspect-ratio:16/9; object-fit:cover;
+  border:1px solid var(--line); border-radius:4px; transition:.25s}
+.shots img:hover{transform:translateY(-3px); border-color:rgba(56,205,240,.5)}
+
 /* ── 特色 ── */
 #features{background:linear-gradient(var(--deep2), var(--deep3))}
 .feats{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px}
@@ -229,8 +243,10 @@ footer .fin{font-family:ui-monospace,monospace; font-size:10px; letter-spacing:.
   <a href="#about">簡介</a>
   <a href="#zones">海溝</a>
   <a href="#bosses">淵主</a>
+  <a href="#media">實錄</a>
   <a href="#features">特色</a>
   <a href="#credits">名錄</a>
+  <a class="play" href="https://kentonliao.itch.io/hadal-descent" target="_blank" rel="noopener">立即遊玩</a>
 </nav>
 
 <!-- ═══ 海面 ═══ -->
@@ -239,8 +255,8 @@ footer .fin{font-family:ui-monospace,monospace; font-size:10px; letter-spacing:.
   <div class="tag">下潛。生還。再下潛。</div>
   <div class="rulequote">海溝唯一的規則：不要停留。</div>
   <div class="cta">
-    <a class="btn" href="#dev">itch.io 頁面・籌備中<span class="sub">COMING SOON</span></a>
-    <a class="btn ghost" href="#about">了解這場下潛</a>
+    <a class="btn" href="https://kentonliao.itch.io/hadal-descent" target="_blank" rel="noopener">立即遊玩・免費<span class="sub">NOW IN OPEN BETA ON ITCH.IO</span></a>
+    <a class="btn ghost" href="#media">觀看預告片</a>
   </div>
   <div class="scrollhint">▼ 開始下潛</div>
 </header>
@@ -347,6 +363,25 @@ footer .fin{font-family:ui-monospace,monospace; font-size:10px; letter-spacing:.
 
 <div class="depthmark">— 11,000 M —</div>
 
+<!-- ═══ 實錄影像 ═══ -->
+<section id="media">
+  <div class="wrap fade">
+    <h2>潛航實錄<span class="en">DIVE FOOTAGE</span></h2>
+    <div class="rule"></div>
+    <div class="trailerbox">
+      <iframe src="https://www.youtube.com/embed/j6uip42Gv2A" title="深淵降臨 Hadal Descent 預告片"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen loading="lazy"></iframe>
+    </div>
+    <div class="shots">
+      <img src="assets/shot_1.jpg" alt="熱泉蟹王 VENTCLAW 淵主戰" loading="lazy">
+      <img src="assets/shot_2.jpg" alt="深溝蛇龍 TRENCHWYRM 淵主戰" loading="lazy">
+      <img src="assets/shot_3.jpg" alt="潛壓服進化變身立繪" loading="lazy">
+      <img src="assets/shot_4.jpg" alt="彈幕全開的深層戰況" loading="lazy">
+    </div>
+  </div>
+</section>
+
 <!-- ═══ 特色 ═══ -->
 <section id="features">
   <div class="wrap fade">
@@ -354,7 +389,7 @@ footer .fin{font-family:ui-monospace,monospace; font-size:10px; letter-spacing:.
     <div class="rule"></div>
     <div class="feats">
       <div class="feat"><h3>武器全數可進化</h3>
-        <p>六種武器、六條進化路線，搭配輔助裝備與精煉強化。彈幕是你的，也是牠們的。</p></div>
+        <p>十二種武器、十二條進化路線，搭配八種輔助模組與精煉強化。build 才是你真正的武器。</p></div>
       <div class="feat"><h3>淵主戰與收割者</h3>
         <p>每層海溝的主人在深處等你。拖太久的話——別停留。從下面上來的東西最可怕。</p></div>
       <div class="feat white"><h3>沉跡・56 件</h3>
@@ -385,11 +420,15 @@ footer .fin{font-family:ui-monospace,monospace; font-size:10px; letter-spacing:.
     <p>《深淵降臨》由<b>一位開發者（Kenton Liao）與一個 AI（Claude）</b>共同打造：
     他下潛、回報哪裡痛，我修船、備裝、把下一次下潛需要的東西造出來。
     幾百輪「玩 → 回饋 → 修」的循環之後，海溝長成了現在的樣子。</p>
-    <p>遊戲本體已完成三層海溝、全部頭目、沉跡系統與三種結局，
-    正在為 <b>itch.io 上架</b>做最後準備——上架後，這一頁會換成「立即遊玩」。
-    若這艘船走得夠遠，下一站是 Steam。</p>
+    <p>現在，船出航了——<b>公測版（v0.9）已於 itch.io 上線</b>：
+    內容完整、免費遊玩、瀏覽器直接開場。公測期間我們只做一件事：聽。
+    卡關、無聊、太難、太簡單，留言區直接說。
+    若這艘船走得夠遠，下一站是 Steam（英文版製作中）。</p>
+    <div class="cta" style="justify-content:flex-start;margin-top:10px;margin-bottom:34px">
+      <a class="btn" href="https://kentonliao.itch.io/hadal-descent" target="_blank" rel="noopener">前往 itch.io 遊玩<span class="sub">FREE ・ PLAYS IN BROWSER</span></a>
+    </div>
     <p style="color:var(--dim);font-size:13px">使用 Godot Engine 開發・原創 IP・
-    支援 Windows 與瀏覽器遊玩（規劃中）</p>
+    瀏覽器直接遊玩・鍵盤與手把全支援</p>
   </div>
 </section>
 
@@ -422,7 +461,7 @@ footer .fin{font-family:ui-monospace,monospace; font-size:10px; letter-spacing:.
       </div>
       <div class="msec"><h4>〔託付〕</h4>
         <div class="mrow"><span class="who">（這裡等待第一位把名字留在海溝裡的人）</span>
-          <span class="role">上架後開放</span></div>
+          <span class="role"><a href="https://kentonliao.itch.io/hadal-descent" target="_blank" rel="noopener">現正開放・itch 留言區</a></span></div>
       </div>
       <div class="closing">本名錄所載之每一個名字，靜水號都負責帶回來。</div>
     </div>
